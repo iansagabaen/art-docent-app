@@ -94,3 +94,9 @@ Feb 12 to 15 events found (self = Ian's calendar):
 ## Update 2026-12-10
 
 Ian talked to Kimberly (Art Docent board contact). The $350 can be used toward anything related to the workshop, including hotel, food and miles, not only the registration. Her reason for the amount: the Board wants the docents to buy in to a bit of the cost, so they are motivated to follow through with the event. Reminder: keep receipts for the hotel and food, and keep a mileage log, since they may now count.
+
+## Update 2026-12-10 (order placed)
+
+- Ian registered himself: Mendocino Art Center order #00716, placed Dec 10, 2026 at 9:56 AM PST, "Pulp, Print & Repeat! w Monica Ocegueda - Feb 13" (F0213), $110.00, tax $0.00. This step is DONE (closed; never re-raise).
+- Payment status: the order page reads "Pending fulfillment" with Payment "Link". The confirmation email found in the inbox (sender no-reply@squarespace.info, subject "Mendocino Art Center: Order Confirmed #00716", Dec 10, 2026 at 9:56 AM PST) shows "Amount Paid $110.00" and Payment Method "Link". "Pending fulfillment" is the order's fulfillment status, not the payment. The confirmation email is the receipt to keep for the claim; Claude did not open attachments or links.
+- Still to do: pick nights and book refundable lodging (H-118); add the calendar events (H-120); keep receipts (including hotel and food) and a mileage log. The $350 Board-approved amount is unchanged.

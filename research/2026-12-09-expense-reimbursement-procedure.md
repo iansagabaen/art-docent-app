@@ -46,3 +46,8 @@ This checklist uses only what the procedure above says plus what Kimberly's Dec 
 ## Update 2026-12-10 (what the $350 can cover, per Kimberly)
 
 Ian talked to Kimberly (Art Docent board contact) on 2026-12-10. Her answer: the $350 can be used toward anything related to the workshop, including hotel, food and miles, not only the registration. Her stated reason for the amount: the Board wants the docents to buy in to a bit of the cost, so they are motivated to follow through with the event. This answers the lines above that said whether lodging, mileage and meals count was not stated. Reminder: keep receipts for the hotel and food, and keep a mileage log. Still not answered, and Ian chose not to ask (Dec 10): any claim deadline, how the money is paid out, and how to handle the $25 cash materials fee (the procedure says cash reimbursements are not acceptable). Decision: Ian chose not to ask (Dec 10); he will file the claim normally, and no task asks anyone to raise these.
+
+## Update 2026-12-10 (workshop receipt)
+
+- Registration receipt for the claim: Mendocino Art Center order #00716, $110.00 (tuition), payment method Link, "Amount Paid $110.00" per the Squarespace confirmation email sent Dec 10, 2026 (subject "Mendocino Art Center: Order Confirmed #00716", from no-reply@squarespace.info). Save that email (or its PDF) as the receipt to upload with the claim. Still pending: the $25 cash materials fee paid to the instructor at class (cash is not acceptable per the procedure; the instructor's receipt, if given, is the best proof).
+- Other receipts to keep: hotel folio, food, and a mileage log, per Kimberly's Dec 10 answer above.
