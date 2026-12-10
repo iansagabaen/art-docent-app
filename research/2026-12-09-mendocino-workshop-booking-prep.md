@@ -26,7 +26,7 @@ Page read 2026-12-09: https://www.mendocinoartcenter.org/workshops/p/pulp-print-
 
 **Cancellation and refund policy** (Workshops page, "REFUNDS & CANCELLATIONS", read Dec 9): "Cancellations must be made in writing, either by mail or email. If you notify us at least 14 days prior to the first class meeting, you will receive a refund of tuition minus a $40 cancellation fee. No refunds will be made after that date for any reason due to our contractual obligations and material acquisitions. If the Mendocino Art Center is compelled to cancel a class you will receive a full tuition refund." Applied to this class: write by Sat Jan 30, 2027, for $70 back ($110 minus $40). This matches the calendar hold's note.
 
-**Flags:** (a) No year on the page: the page was created Sep 29, 2026 and the Feb 13 weekday fits 2027, so this is almost certainly the 2027 class, but a 30 second call or the order confirmation settles it. (b) The $25 materials fee is cash to the instructor at class, and the grant procedure says reimbursement for "cash" is not acceptable; ask Kimberly how to handle the materials fee (ask her before the class; keep any receipt the instructor gives). (c) Members get $99 (about $11 less) only if Ian is a member; not checked.
+**Flags:** (a) No year on the page: the page was created Sep 29, 2026 and the Feb 13 weekday fits 2027, so this is almost certainly the 2027 class, but a 30 second call or the order confirmation settles it. (b) The $25 materials fee is cash to the instructor at class, and the grant procedure says reimbursement for "cash" is not acceptable; Ian chose not to ask Kimberly (Dec 10); he will file the claim normally. Keep any receipt the instructor gives for the materials fee. (c) Members get $99 (about $11 less) only if Ian is a member; not checked.
 
 ## 2. Timing and drive (typical estimate, not a live route)
 
@@ -79,7 +79,7 @@ Feb 12 to 15 events found (self = Ian's calendar):
 1. Ian registers (class page link above), pays, saves the confirmation/receipt.
 2. Ian books refundable lodging; saves the folio/receipt.
 3. Calendar: fix the lunch conflict; add drive and lodging blocks; update the hold's description.
-4. Ask Kimberly: do lodging and mileage count (the $350 cap applies), and how to handle the $25 cash materials fee, plus any claim deadline. **Update 2026-12-10:** Ian talked to Kimberly. The $350 can be used toward anything related to the workshop, including hotel, food and miles, not only registration. Still not reported as answered: how to handle the $25 cash materials fee and any claim deadline.
+4. Kimberly questions: closed as a task. **Update 2026-12-10:** Ian talked to Kimberly. The $350 can be used toward anything related to the workshop, including hotel, food and miles, not only registration. Ian chose not to ask (Dec 10) about the claim deadline, how the money is paid out, or the $25 cash materials fee; he will file the claim normally.
 5. After paying, submit the claim (checklist in the procedure note).
 6. Optional thank-you reply: `2026-12-09-board-reply-2-draft.md` (unsent).
 
