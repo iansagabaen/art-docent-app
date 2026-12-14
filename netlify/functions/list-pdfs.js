@@ -1,9 +1,8 @@
 import fs from 'fs'
 import path from 'path'
-import { fileURLToPath } from 'url'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+// Note: do not declare __filename/__dirname here. Netlify's function wrapper already
+// declares them, and a second declaration crashes the function with a SyntaxError.
 
 export default async (req, context) => {
   try {

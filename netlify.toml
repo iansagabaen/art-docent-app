@@ -46,3 +46,7 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# list-pdfs reads public/pdfs at runtime, so ship that folder with the function
+[functions."list-pdfs"]
+  included_files = ["public/pdfs/**"]

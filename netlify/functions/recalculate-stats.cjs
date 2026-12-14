@@ -22,29 +22,64 @@ const SHEET_GID = process.env.GOOGLE_SHEET_GID || '0';
 const LESSON_COLUMN = process.env.LESSON_COLUMN || 'Lesson'; // Column header name
 const STATS_FILE = process.env.STATS_FILE || 'data/stats.json';
 
+const MAX_REDIRECTS = 5;
+
+// Only follow redirects to Google's own hosts (docs.google.com publishes the sheet, then
+// redirects to a *.googleusercontent.com host that serves the CSV).
+function isAllowedHost(hostname) {
+  return hostname === 'docs.google.com' ||
+    hostname === 'googleusercontent.com' ||
+    hostname.endsWith('.googleusercontent.com');
+}
+
 /**
- * Fetch Google Sheet CSV from published URL
+ * GET a URL as text, following up to MAX_REDIRECTS redirects to allowed Google hosts.
  */
-async function fetchSheetCSV() {
+function getText(url, redirectsLeft) {
   return new Promise((resolve, reject) => {
-    const url = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID}/pub?output=csv&gid=${SHEET_GID}`;
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch (err) {
+      return reject(new Error(`Sheet fetch bad URL: ${url}`));
+    }
+    if (parsed.protocol !== 'https:' || !isAllowedHost(parsed.hostname)) {
+      return reject(new Error(`Sheet fetch refused host: ${parsed.hostname}`));
+    }
 
-    https.get(url, (res) => {
-      let data = '';
-
-      // Check for redirect or errors
-      if (res.statusCode >= 300 && res.statusCode < 400) {
-        return reject(new Error(`Sheet fetch redirected: ${res.statusCode}`));
+    https.get(parsed, (res) => {
+      // Follow redirects (Google answers the published URL with a 307)
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
+        if (redirectsLeft <= 0) {
+          return reject(new Error('Sheet fetch failed: too many redirects'));
+        }
+        return resolve(getText(new URL(res.headers.location, parsed).toString(), redirectsLeft - 1));
       }
 
       if (res.statusCode !== 200) {
+        res.resume();
         return reject(new Error(`Sheet fetch failed: ${res.statusCode}`));
       }
 
+      res.setEncoding('utf8');
+      let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => resolve(data));
     }).on('error', reject);
   });
+}
+
+/**
+ * Fetch Google Sheet CSV from published URL
+ */
+async function fetchSheetCSV() {
+  // Google answers gid=0 with HTTP 400 for this sheet (its first tab is not gid 0), so only send
+  // a gid when one other than the default "0" is configured; without it Google serves the first
+  // published tab, which is the same CSV the web app (src/App.jsx) reads.
+  const gidParam = SHEET_GID && SHEET_GID !== '0' ? `&gid=${SHEET_GID}` : '';
+  const url = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID}/pub?output=csv${gidParam}`;
+  return getText(url, MAX_REDIRECTS);
 }
 
 /**
