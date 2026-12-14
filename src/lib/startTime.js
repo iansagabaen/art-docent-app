@@ -1,5 +1,5 @@
 // Canonical copy of formatStartTime. Used by src/App.jsx and generate-next-class.js.
-// netlify/functions/next-class.js is CommonJS and keeps a duplicate copy (cross-referenced there);
+// netlify/functions/next-class.cjs is CommonJS and keeps a duplicate copy (cross-referenced there);
 // keep the two in sync. Tests: tests/formatStartTime.test.mjs (run with plain `node`).
 //
 // Turns a Sheet "Time" cell into the START TIME ONLY:
