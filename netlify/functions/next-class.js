@@ -1,5 +1,17 @@
 const fetch = require('node-fetch')
 
+// Duplicate of formatStartTime in src/lib/startTime.js (the canonical copy, with tests in
+// tests/formatStartTime.test.mjs). This file is CommonJS, so it cannot import that ESM module;
+// keep the two copies in sync.
+function formatStartTime(timeStr) {
+  if (timeStr === null || timeStr === undefined) return ''
+  const cleaned = String(timeStr).replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim()
+  if (!cleaned) return ''
+  const first = cleaned.split(/\s*[-\u2013\u2014]\s*|\s+to\s+/i)[0].trim()
+  if (/(am|pm)$/i.test(first)) return first
+  return cleaned
+}
+
 exports.handler = async (event, context) => {
   try {
     const csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj04ZOaev6TJ1MTMeEphGMNps96WhCnB29JpzUGx1cr3wJjWCsGC2x5cVMDier6PXQNkZzIA_DlmmJ/pub?output=csv'
@@ -115,7 +127,7 @@ exports.handler = async (event, context) => {
       body: JSON.stringify({
         nextClass: {
           date: formattedDate,
-          time: nextClass['Time'],
+          time: formatStartTime(nextClass['Time']),
           lesson: nextClass['Lesson'],
           teacher: nextClass['Teacher'],
           school: nextClass['School'],

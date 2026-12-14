@@ -1,41 +1,41 @@
 {
   "nextClass": {
-    "date": "Sep 11",
-    "time": "1:30 PM",
-    "lesson": "Cityscape",
-    "teacher": "Melissa Cortes Ibarra",
-    "school": "Almond",
+    "date": "Dec 14",
+    "time": "10:30 AM",
+    "lesson": "Two Point Perspective",
+    "teacher": "Alyssa Diener (Room 15)",
+    "school": "Santa Rita",
     "grade": "",
-    "lead": "Ian Sagabaen",
-    "assist": "Jennie mijung Lee",
-    "assist2": "Nirmal Mote"
+    "lead": "Elle Miller Fielden",
+    "assist": "Sherri Rose",
+    "assist2": "Ian Sagabaen"
   },
-  "generatedAt": "2026-09-02T14:51:45.429Z",
+  "generatedAt": "2026-12-14T16:45:29.552Z",
   "upcoming": [
     {
-      "date": "Sep 11",
-      "lesson": "Cityscape",
-      "teacher": "Melissa Cortes Ibarra"
+      "date": "Dec 14",
+      "lesson": "Two Point Perspective",
+      "teacher": "Alyssa Diener (Room 15)"
     },
     {
-      "date": "Sep 14",
-      "lesson": "Art That Speaks",
-      "teacher": "Arlene Bautista"
-    },
-    {
-      "date": "Sep 25",
-      "lesson": "Cityscape",
-      "teacher": "Amanda Pellicani"
-    },
-    {
-      "date": "Sep 30",
-      "lesson": "Radial Printmaking",
+      "date": "Dec 16",
+      "lesson": "Watercolor Ecospheres",
       "teacher": "Cortney Mase"
     },
     {
-      "date": "Oct 13",
+      "date": "Jan 6",
       "lesson": "Art That Speaks",
-      "teacher": "Maria Cypert"
+      "teacher": "Sydney Straight"
+    },
+    {
+      "date": "Jan 8",
+      "lesson": "Cityscape",
+      "teacher": "CJ Evenhuis"
+    },
+    {
+      "date": "Jan 11",
+      "lesson": "One Point Perspective",
+      "teacher": "Rachel Selincourt, Room 14"
     }
   ]
 }

@@ -2,6 +2,7 @@ import fetch from 'node-fetch'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { formatStartTime } from './src/lib/startTime.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -100,7 +101,9 @@ async function generateNextClassJson() {
       // Check for invalid date
       if (isNaN(classDate.getTime())) return false
       classDate.setHours(0, 0, 0, 0)
-      return classDate > today
+      // >= so a class dated today stays in the list (matches src/App.jsx).
+      // Both sides are floored to local midnight, so yesterday-or-earlier is still excluded.
+      return classDate >= today
     })
 
     upcoming.sort((a, b) => new Date(a['Date']) - new Date(b['Date']))
@@ -108,7 +111,7 @@ async function generateNextClassJson() {
     // Build the next-class object
     const nextClass = upcoming.length > 0 ? {
       date: formatShortDate(upcoming[0]['Date']),
-      time: upcoming[0]['Time'] || '',
+      time: formatStartTime(upcoming[0]['Time']),
       lesson: upcoming[0]['Lesson'] || '',
       teacher: upcoming[0]['Teacher'] || '',
       school: upcoming[0]['School'] || '',

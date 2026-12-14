@@ -310,7 +310,7 @@ function normalizeLesson(lesson) {
   return {
     Day: laWeekday(lesson.date),
     Date: laDate(lesson.date),
-    Time: `${to12h(lesson.startTime)} - ${to12h(lesson.endTime)}`,
+    Time: to12h(lesson.startTime), // start time only, e.g. "10:30 AM" (the app shows start times only)
     "Length (min)": lesson.duration != null ? lesson.duration : "",
     Lesson: lesson.courseName || "",
     Teacher: lesson.teacherName || "",

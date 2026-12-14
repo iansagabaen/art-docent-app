@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { formatStartTime } from './lib/startTime.js'
 
 // Curriculum links - add your Google Docs and PDF URLs here
 // Qualified lessons (3+): add Google Doc URLs
@@ -277,7 +278,7 @@ export default function App() {
       setUpcomingClasses(upcoming.sort((a, b) => {
         const dateDiff = new Date(a['Date']) - new Date(b['Date'])
         if (dateDiff !== 0) return dateDiff
-        return parseTimeToMinutes(a['Time']) - parseTimeToMinutes(b['Time'])
+        return parseTimeToMinutes(formatStartTime(a['Time'])) - parseTimeToMinutes(formatStartTime(b['Time']))
       }))
       setLoading(false)
     } catch (err) {
@@ -320,7 +321,7 @@ export default function App() {
           fontSize: '0.875rem',
           color: '#fed7aa',
         }}>
-          ⏰ Testing with date: {new Date(testDate).toDateString()}
+          ⏰ Testing with date: {getTodayDate().toDateString()}
         </div>
       )}
 
@@ -360,9 +361,17 @@ export default function App() {
               if (isNext) {
                 const nextDate = new Date(cls['Date'])
                 const validNextDate = !isNaN(nextDate.getTime())
-                const dateLine = validNextDate
-                  ? `${nextDate.toLocaleDateString('en-US', { weekday: 'short' })} • ${nextDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} • ${cls['Time']}`
-                  : `${formatDateNoLeadingZero(cls['Date'])} • ${cls['Time']}`
+                // Start time only ("10:30 AM"), even if the Sheet cell holds "10:30 AM - 12:00 PM (90 min)".
+                // Skip the trailing " • " when there is no time.
+                const startTime = formatStartTime(cls['Time'])
+                const dateLine = (validNextDate
+                  ? [
+                      nextDate.toLocaleDateString('en-US', { weekday: 'short' }),
+                      nextDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+                      startTime,
+                    ]
+                  : [formatDateNoLeadingZero(cls['Date']), startTime]
+                ).filter(Boolean).join(' • ')
 
                 const lead = cls['Lead']?.trim() || ''
                 const assist1 = cls['Assist']?.trim() || ''
@@ -378,6 +387,8 @@ export default function App() {
                 const lessonSize = 'clamp(1.6rem, 7.5vw, 4.75rem)'
                 const teacherSize = 'clamp(1.15rem, 5vw, 3.15rem)'
                 const smallSize = 'clamp(0.9rem, 3.6vw, 2rem)'
+                // Let long words/titles break instead of running off the right edge of the card.
+                const wrapText = { overflowWrap: 'anywhere', wordBreak: 'break-word', minWidth: 0, maxWidth: '100%' }
 
                 return (
                   <div
@@ -393,11 +404,16 @@ export default function App() {
                       aspectRatio: '1 / 1',
                       display: 'flex',
                       flexDirection: 'column',
-                      justifyContent: 'center',
-                      overflow: 'auto',
+                      // Vertical centering via auto margins on the first/last child (below) instead of
+                      // justifyContent:'center', so an overlong card scrolls from its top rather than clipping it.
+                      justifyContent: 'flex-start',
+                      overflowX: 'hidden',
+                      overflowY: 'auto',
+                      boxSizing: 'border-box',
+                      minWidth: 0,
                     }}
                   >
-                    <div style={{ fontSize: smallSize, opacity: 0.85, marginBottom: '0.15rem', lineHeight: 1.15 }}>
+                    <div style={{ ...wrapText, fontSize: smallSize, opacity: 0.85, marginTop: 'auto', marginBottom: '0.15rem', lineHeight: 1.15 }}>
                       {dateLine}
                     </div>
                     {countdownLabel && (
@@ -421,6 +437,7 @@ export default function App() {
                           opacity: 0.9,
                           lineHeight: 1.05,
                           transition: 'opacity 0.2s',
+                          ...wrapText,
                         }}
                         onMouseEnter={(e) => e.target.style.opacity = '0.7'}
                         onMouseLeave={(e) => e.target.style.opacity = '0.9'}
@@ -428,20 +445,20 @@ export default function App() {
                         {cls['Lesson']}
                       </a>
                     ) : (
-                      <div style={{ fontSize: lessonSize, fontWeight: '700', marginBottom: '0.15rem', lineHeight: 1.05 }}>
+                      <div style={{ ...wrapText, fontSize: lessonSize, fontWeight: '700', marginBottom: '0.15rem', lineHeight: 1.05 }}>
                         {cls['Lesson']}
                       </div>
                     )}
-                    <div style={{ fontSize: teacherSize, opacity: 0.95, marginBottom: '0.15rem', lineHeight: 1.15 }}>
+                    <div style={{ ...wrapText, fontSize: teacherSize, opacity: 0.95, marginBottom: '0.15rem', lineHeight: 1.15 }}>
                       {cls['Teacher']}
                     </div>
-                    <div style={{ fontSize: teacherSize, opacity: 0.8, marginBottom: '0.15rem', lineHeight: 1.15 }}>
+                    <div style={{ ...wrapText, fontSize: teacherSize, opacity: 0.8, marginBottom: '0.15rem', lineHeight: 1.15 }}>
                       @ {cls['School']}
                       {cls['Grade'] && (
                         <span style={{ fontSize: smallSize, opacity: 0.85 }}> · Grade {cls['Grade']}</span>
                       )}
                     </div>
-                    <div style={{ fontSize: smallSize, opacity: 0.9, lineHeight: 1.25 }}>
+                    <div style={{ ...wrapText, fontSize: smallSize, opacity: 0.9, marginBottom: 'auto', lineHeight: 1.25 }}>
                       {!hasLead && (
                         <div style={{ color: '#fca5a5', marginBottom: '0.2rem' }}>
                           ⚠️ No lead assigned
@@ -451,6 +468,7 @@ export default function App() {
                         <div
                           key={pIdx}
                           style={{
+                            ...wrapText,
                             color: person.isIan && ianIsLead ? '#fda4af' : '#d1d5db',
                             fontWeight: person.isIan && ianIsLead ? '600' : 'normal'
                           }}
@@ -486,7 +504,7 @@ export default function App() {
                   }}
                 >
                   <div style={{ fontSize: '0.875rem', opacity: isNext ? 0.9 : 0.7, marginBottom: '0.25rem' }}>
-                    {formatDateNoLeadingZero(cls['Date'])} • {cls['Time']}
+                    {[formatDateNoLeadingZero(cls['Date']), formatStartTime(cls['Time'])].filter(Boolean).join(' • ')}
                   </div>
                   {isNext && countdownLabel && (
                     <div style={{ fontSize: '1.5rem', fontWeight: '700', lineHeight: 1.1, marginBottom: '0.5rem', color: '#fff' }}>
